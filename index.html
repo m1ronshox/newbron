@@ -1,0 +1,73 @@
+﻿<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6f6fb">
+<title>NewBron — Bo‘sh vaqtlar</title>
+<link rel="stylesheet" href="/style.css">
+<script src="https://telegram.org/js/telegram-web-app.js?65" defer></script>
+<script src="/app.js?v=customer-contact" defer></script>
+</head>
+<body>
+<header class="top"><div class="wrap brand"><span class="mark" aria-hidden="true">▦</span> NewBron <span id="demo" class="demo" hidden>Demo</span></div></header>
+<main class="wrap">
+<section class="hero"><div class="hero-icon" aria-hidden="true">✦</div><h1>Bo‘sh vaqtni<br>band qiling</h1><p>Salon, klinika va avtoservislarda bekor qilingan bronlar shu yerda e’lon qilinadi.</p></section>
+<nav id="views" aria-label="Bo‘limlar" hidden><button data-view="open" aria-pressed="true">Mavjud vaqtlar</button><button data-view="mine" aria-pressed="false">Bronlarim</button><button data-view="admin" aria-pressed="false" hidden>Boshqaruv</button></nav>
+<section id="access" class="card" hidden>
+<h1>Xizmat adminiga ruxsat berish</h1>
+<p>Xizmat admini o‘z Telegram ID’sini botdagi <code>/id</code> buyrug‘i orqali oladi.</p>
+<form id="grant-access">
+<label>Xizmat adminining Telegram ID’si<input name="telegramId" inputmode="numeric" pattern="[0-9]+" maxlength="16" required></label>
+<label>Xizmat toifasi<select name="category" required><option value="">Tanlang</option><option>Sartarosh</option><option>Salon</option><option>Klinika</option><option>Avtoservis</option><option>Boshqa</option></select></label>
+<button type="submit" class="primary">Ruxsat berish</button>
+<p id="grant-notice" role="status"></p>
+</form>
+<h2>Xizmat adminlari</h2>
+<ul id="service-admins"></ul>
+<details id="unassigned" hidden><summary>Admin biriktirilmagan vaqtlar</summary><ul id="unassigned-slots"></ul></details>
+</section>
+<section id="admin" hidden>
+<div id="stats" class="stats"></div>
+<details><summary>Vaqt qo‘shish</summary>
+<form id="create">
+<label>Tashkilot<input name="organization" required maxlength="120"></label>
+<label>Xizmat<input name="service" required maxlength="120"></label>
+<label>Toifa<select name="category"><option>Salon</option><option>Sartarosh</option><option>Klinika</option><option>Avtoservis</option><option>Boshqa</option></select></label>
+<label>Sana (Toshkent)<input name="date" type="date" required></label>
+<label>Boshlanish (Toshkent)<input name="startTime" type="time" value="09:00" required></label>
+<label>Tugash (Toshkent)<input name="endTime" type="time" value="18:00" required></label>
+<label>Davomiyligi (daqiqa)<input name="duration" type="number" min="1" max="720" value="30" required></label>
+<label>Narxi (so‘m)<input name="price" type="text" inputmode="numeric" placeholder="100 000" required></label>
+<label>Mavjud mijoz (ixtiyoriy)<input name="customerName" maxlength="120"></label>
+<div id="time-preview"><strong>Yaratiladigan soatlar</strong><p id="generated-times"></p></div>
+<button type="submit" class="primary">Saqlash</button>
+<p id="create-notice" role="status"></p>
+</form>
+</details>
+</section>
+<p id="notice" role="status">Yuklanmoqda…</p>
+<p id="guest-access" hidden>Bron qilish uchun <a href="https://t.me/NewBronUzBot?start=booking" target="_blank" rel="noopener">bot chatini oching</a>, /start yuboring va NewBron tugmasini bosing.</p>
+<div id="schedule" hidden>
+<div class="section-head"><h2 id="heading">Mavjud vaqtlar</h2><span id="count"></span></div>
+<div id="filters" aria-label="Xizmat toifasi" hidden><button aria-pressed="true">Barchasi</button><button aria-pressed="false">Sartarosh</button><button aria-pressed="false">Salon</button><button aria-pressed="false">Klinika</button><button aria-pressed="false">Avtoservis</button><button aria-pressed="false">Boshqa</button></div>
+<div id="slots" class="grid"></div>
+</div>
+</main>
+<div id="booking-message" class="booking-message" role="status"></div>
+<dialog id="confirm">
+<form method="dialog">
+<h2 id="confirm-title"></h2><p id="confirm-details"></p>
+<div class="dialog-actions"><button value="back">Ortga</button><button value="yes" class="primary">Tasdiqlash</button></div>
+</form>
+</dialog>
+<template id="card"><article class="card">
+<div class="card-top"><span class="category"></span><strong class="price"></strong></div>
+<h3></h3><p class="organization"></p><p class="when"></p>
+<div class="card-bottom time-grid"></div>
+</article></template>
+<template id="time-slot"><button type="button" class="time-slot">
+<strong class="slot-hour"></strong><span class="slot-state"></span><span class="customer" hidden></span>
+</button></template>
+</body>
+</html>
